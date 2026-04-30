@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* Pages */
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.active {
+  display: flex;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Space Background */
+.space {
+  background: url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa") no-repeat center center/cover;
+}
+
+/* Gift box */
+.gift-box {
+  width: 100px;
+  height: 100px;
+  background: red;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Hey 👀</h1>
+  <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>I have something for you 🎁</h1>
+  <button onclick="nextPage(3)">Continue</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>Ready for surprise? 😏</h1>
+  <button onclick="nextPage(4)">Reveal</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page space" id="page4">
+
+  <h1>🎉 Happy Birthday Akshat 🎂</h1>
+  <h2>Wishing you a happy 18th year 💫</h2>
+
+  <!-- YOUR IMAGE -->
+  <img src="akshat.jpg" alt="Akshat"
+       style="width:220px; border-radius:20px; margin:20px;
+       box-shadow:0 0 25px white;">
+
+  <!-- Cake -->
+  <img src="https://cdn-icons-png.flaticon.com/512/3468/3468379.png"
+       style="width:120px; margin:10px;">
+
+  <!-- Bouquet -->
+  <img src="https://cdn-icons-png.flaticon.com/512/2909/2909762.png"
+       style="width:120px; margin:10px;">
+
+  <!-- Gift box -->
+  <div class="gift-box" onclick="openGift()"></div>
+
+  <!-- Secret Message -->
+  <p id="secret" class="hidden">
+    🎁 You are truly special! Keep shining 🚀✨
+  </p>
+
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + pageNumber).classList.add("active");
+}
+
+function openGift() {
+  document.getElementById("secret").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
